@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Suporte de TI e Redes</title>
+<meta name="claude:search" content="Site de uma startup de suporte de TI e infraestrutura de redes, em branco e cinza. Tem abas de início, sobre nós, serviços em carrossel e formulário de contato.">
+<style>
+:root{--bg:#fff;--alt:#f2f3f4;--line:#d5d8db;--tx:#2b2f33;--mut:#666d74;--btn:#3d434a;--on:#fff;--red:#c62828;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1c1e21;--alt:#26292d;--line:#3d4248;--tx:#eceef0;--mut:#a7adb4;--btn:#d5d8db;--on:#1c1e21;--red:#ff7b72;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#1c1e21;--alt:#26292d;--line:#3d4248;--tx:#eceef0;--mut:#a7adb4;--btn:#d5d8db;--on:#1c1e21;--red:#ff7b72;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:16px 56px;padding:18px 6%;border-bottom:1px solid var(--line)}
+.logo{font-weight:700;font-size:1.2rem;border:2px dashed var(--line);padding:6px 18px}
+nav{display:flex;flex-wrap:wrap;gap:8px 32px}
+nav a{color:var(--mut);text-decoration:none;padding:4px 0;border-bottom:2px solid transparent;font-size:.9rem}
+nav a[aria-current]{color:var(--tx);border-color:var(--tx)}
+main{max-width:1100px;margin:auto;padding:0 6%}
+html{scroll-behavior:smooth;scroll-padding-top:calc(80px + env(safe-area-inset-top,0px))}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+section{padding:48px 0;opacity:0;transform:translateY(40px);transition:opacity .8s,transform .8s}
+section.on{opacity:1;transform:none}
+#v-inicio{min-height:80vh;display:flex;flex-direction:column;justify-content:center}
+#v-inicio h1{font-size:clamp(2rem,4.5vw,3rem);letter-spacing:-.02em}
+#v-inicio .foto{min-height:400px}
+.acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.acoes a{padding:12px 24px;text-decoration:none;border:1px solid var(--btn);color:var(--tx)}
+.acoes a:first-child{background:var(--btn);color:var(--on)}
+.areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;border-top:1px solid var(--line);padding-top:24px}
+.areas p{margin:0;color:var(--mut)}.areas strong{display:block;color:var(--tx)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}section{opacity:1;transform:none;transition:none}}
+h1{font-size:2rem;line-height:1.2;margin:0 0 16px}h2{margin:0 0 8px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;margin-bottom:48px}
+.row.inv .foto{order:2}
+.foto{background:var(--alt);border:2px dashed var(--line);min-height:280px;display:grid;place-items:center;color:var(--mut);text-align:center;overflow:hidden}
+.foto img{width:100%;height:100%;object-fit:cover}
+.historia{border-left:3px solid var(--line);padding-left:16px;min-height:120px;color:var(--mut)}
+.serv{display:grid;grid-template-columns:1fr 1.6fr 1fr;gap:0;align-items:stretch}
+.serv .foto{border:0;background:var(--line)}
+.carr{background:var(--alt);padding:28px 16px;text-align:center;display:flex;flex-direction:column;justify-content:space-between;min-height:340px}
+.ctrl{display:flex;justify-content:space-between;align-items:center}
+button{font:inherit;background:var(--btn);color:var(--on);border:0;padding:10px 18px;cursor:pointer}
+#v-contato{background:var(--alt);padding:40px 16px;margin-bottom:48px}
+form{max-width:420px;margin:auto;background:var(--bg);padding:24px;font-size:.9rem}
+form h1{font-size:1.5rem}
+label{display:block;margin:10px 0 2px;font-weight:600}
+input,textarea{width:100%;font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--line);padding:7px}
+textarea{min-height:130px;resize:vertical}
+.ast{color:var(--red)}
+footer{background:var(--alt);border-top:1px solid var(--line);padding:32px 6% 16px;font-size:.9rem;color:var(--mut)}
+.rodape{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;max-width:970px;margin:auto}
+footer strong{display:block;color:var(--tx)}footer a{display:block;color:var(--mut);text-decoration:none}
+.direitos{text-align:center;border-top:1px solid var(--line);margin:24px 0 0;padding-top:16px}
+form button{margin-top:20px;width:100%}
+:focus-visible{outline:3px solid var(--mut);outline-offset:2px}
+@media(max-width:720px){.row,.serv{grid-template-columns:1fr}.row.inv .foto{order:0}.foto{min-height:200px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Sua logo</div>
+  <nav>
+    <a href="#inicio">INÍCIO</a><a href="#sobre">SOBRE NÓS</a><a href="#servicos">SERVIÇOS</a><a href="#contato">CONTATO</a>
+  </nav>
+</header>
+<main>
+<section id="v-inicio">
+  <div class="row">
+    <!-- Para pôr a foto, troque o texto por: <img src="foto.jpg" alt="descrição"> -->
+    <div class="foto">Sua foto aqui</div>
+    <div>
+      <h1>Suporte de TI e redes para sua empresa funcionar</h1>
+      <p>Cuidamos das máquinas, da rede, das câmeras IP e também criamos sites e sistemas. Neste site você conhece nossa equipe, nossos serviços e abre um chamado.</p>
+      <div class="acoes"><a href="#contato">Abrir um chamado</a><a href="#servicos">Ver serviços</a></div>
+    </div>
+  </div>
+  <div class="areas">
+    <p><strong>Manutenção</strong>Computadores prontos para o trabalho.</p>
+    <p><strong>Redes e CFTV IP</strong>Switches e câmeras configurados.</p>
+    <p><strong>Desenvolvimento</strong>Sites e sistemas para o seu negócio.</p>
+  </div>
+</section>
+
+<section id="v-sobre">
+  <h1>Sobre nós</h1>
+  <p>Somos três amigos que juntaram conhecimentos que se completam.</p>
+  <div class="row">
+    <div class="foto">Sua foto</div>
+    <div><h2>Seu nome</h2><p>Infraestrutura de redes, configuração de switches, CFTV IP, manutenção de máquinas e desenvolvimento de sistemas.</p><p class="historia">Escreva aqui sua história: como começou na área, experiências e o que motivou a criar a empresa.</p></div>
+  </div>
+  <div class="row inv">
+    <div class="foto">Foto do amigo 1</div>
+    <div><h2>Amigo 1</h2><p>Amplo conhecimento em manutenção de máquinas e conhecimento intermediário em desenvolvimento.</p><p class="historia">Escreva aqui a história dele.</p></div>
+  </div>
+  <div class="row">
+    <div class="foto">Foto do amigo 2</div>
+    <div><h2>Amigo 2</h2><p>Amplo conhecimento em desenvolvimento e manutenção de máquinas, e conhecimento intermediário em redes.</p><p class="historia">Escreva aqui a história dele.</p></div>
+  </div>
+</section>
+
+<section id="v-servicos">
+  <h1>Serviços</h1>
+  <div class="serv">
+    <div class="foto">Foto do trabalho 1</div>
+    <div class="carr">
+      <div id="slide" aria-live="polite"></div>
+      <div class="ctrl">
+        <button type="button" id="ant" aria-label="Serviço anterior">❮</button>
+        <span id="pos"></span>
+        <button type="button" id="prox" aria-label="Próximo serviço">❯</button>
+      </div>
+    </div>
+    <div class="foto">Foto do trabalho 2</div>
+  </div>
+</section>
+
+<section id="v-contato">
+  <form id="form">
+    <h1>Contato</h1>
+    <label for="nome">Nome</label><input id="nome" required autocomplete="name">
+    <label for="email">E-mail</label><input id="email" type="email" required autocomplete="email">
+    <label for="empresa">Empresa <span class="ast">*</span></label><input id="empresa" autocomplete="organization">
+    <small><span class="ast">*</span> Campo opcional</small>
+    <label for="det">Detalhes</label><textarea id="det" required placeholder="Descreva o problema com detalhes"></textarea>
+    <button>Enviar chamado</button>
+    <p id="aviso" role="status"></p>
+  </form>
+</section>
+</main>
+<footer>
+  <div class="rodape">
+    <div><strong>Nome da empresa</strong>Suporte de TI e infraestrutura de redes.</div>
+    <div><strong>Navegação</strong><a href="#inicio">Início</a><a href="#sobre">Sobre nós</a><a href="#servicos">Serviços</a><a href="#contato">Contato</a></div>
+    <div><strong>Fale conosco</strong>E-mail: a definir<br>Telefone: a definir<br>Cidade: a definir</div>
+  </div>
+  <p class="direitos">© 2026 Nome da empresa. Todos os direitos reservados.</p>
+</footer>
+<script>
+// Edite os detalhes de cada serviço aqui
+const servicos=[
+ ["Manutenção em geral","Escreva aqui os detalhes: formatação, limpeza, troca de peças, diagnóstico."],
+ ["Infraestrutura de redes","Escreva aqui os detalhes: switches, cabeamento, CFTV IP."],
+ ["Desenvolvimento","Escreva aqui os detalhes: sites e sistemas."]];
+let i=0;
+const $=id=>document.getElementById(id);
+function mostra(n){i=(n+servicos.length)%servicos.length;$("slide").innerHTML="<h2>"+servicos[i][0]+"</h2><p>"+servicos[i][1]+"</p>";$("pos").textContent=(i+1)+" de "+servicos.length}
+$("ant").onclick=()=>mostra(i-1);$("prox").onclick=()=>mostra(i+1);mostra(0);
+const secoes=[...document.querySelectorAll("section")];
+function rolar(){let atual=secoes[0];
+ secoes.forEach(s=>{const t=s.getBoundingClientRect().top;if(t<innerHeight*.85)s.classList.add("on");if(t<innerHeight*.4)atual=s});
+ if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)atual=secoes[secoes.length-1];
+ document.querySelectorAll("nav a").forEach(a=>a.hash==="#"+atual.id.slice(2)?a.setAttribute("aria-current","true"):a.removeAttribute("aria-current"))}
+function ir(){const s=$("v-"+location.hash.slice(1));if(s){s.classList.add("on");s.scrollIntoView()}}
+addEventListener("scroll",rolar,{passive:true});addEventListener("hashchange",ir);ir();rolar();
+$("form").onsubmit=e=>{e.preventDefault();$("aviso").textContent="Demonstração: o chamado ainda não é enviado. Falta ligar o formulário a um serviço de e-mail."};
+</script>
+</body>
+</html>
