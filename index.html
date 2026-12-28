@@ -154,7 +154,23 @@ function rolar(){let atual=secoes[0];
  document.querySelectorAll("nav a").forEach(a=>a.hash==="#"+atual.id.slice(2)?a.setAttribute("aria-current","true"):a.removeAttribute("aria-current"))}
 function ir(){const s=$("v-"+location.hash.slice(1));if(s){s.classList.add("on");s.scrollIntoView()}}
 addEventListener("scroll",rolar,{passive:true});addEventListener("hashchange",ir);ir();rolar();
-$("form").onsubmit=e=>{e.preventDefault();$("aviso").textContent="Demonstração: o chamado ainda não é enviado. Falta ligar o formulário a um serviço de e-mail."};
+// Cole aqui a chave recebida por e-mail do Web3Forms
+const CHAVE="bad2ac48-3121-40d8-8f7e-1a060d3b959e";
+$("form").onsubmit=async e=>{
+ e.preventDefault();
+ if(CHAVE.startsWith("COLE")){$("aviso").textContent="Demonstração: falta colocar a chave do Web3Forms no código.";return}
+ const btn=e.target.querySelector("button");btn.disabled=true;
+ try{
+  const r=await fetch("https://api.web3forms.com/submit",{method:"POST",
+   headers:{"Content-Type":"application/json","Accept":"application/json"},
+   body:JSON.stringify({access_key:CHAVE,subject:"Novo chamado pelo site",from_name:"Site da empresa",
+    name:$("nome").value,email:$("email").value,empresa:$("empresa").value||"não informada",mensagem:$("det").value})});
+  const j=await r.json();
+  $("aviso").textContent=j.success?"Chamado enviado! Entraremos em contato por e-mail.":"Não foi possível enviar. Tente novamente.";
+  if(j.success)e.target.reset();
+ }catch(_){$("aviso").textContent="Erro de conexão. Tente novamente."}
+ btn.disabled=false;
+};
 </script>
 </body>
 </html>
